@@ -1,0 +1,42 @@
+\documentclass[12pt]{article}   % article, report, book, letter, slides (beamer)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}     % French language support
+\usepackage{amsmath,amssymb}    % Extra math symbols and environments
+\usepackage{array}              % Better tables (p{}, m{}, b{})
+
+
+\begin{document}
+\section*{Execice 01}
+$$ \int_{a}^{b} f(x)\,dx $$ 
+\begin{center}
+\begin{tabular}{|l|c|l|}
+\hline
+Nom & Âge & Ville \\
+\hline
+Ali & 20 & Tlemcen \\
+Sara & 21 & Oran \\
+\hline
+\end{tabular}
+\end{center}
+
+\[
+\begin{matrix}  
+ a & b \\ c & d 
+ \end{matrix}     % no delimiters
+\begin{pmatrix}  
+a & b \\ c & d
+ \end{pmatrix}    % ( )
+\begin{bmatrix} 
+ a & b \\ c & d
+  \end{bmatrix}    % [ ]
+\begin{vmatrix} 
+ a & b \\ c & d 
+ \end{vmatrix}    % | |
+\begin{Vmatrix}
+ a & b \\ c & d 
+ \end{Vmatrix}    % || ||
+\]
+
+\[ f : \mathbf{R} \to \mathbf{R}, \quad x \mapsto e^x \]
+\end{document}
