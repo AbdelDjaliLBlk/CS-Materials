@@ -1,0 +1,307 @@
+@prefix : <http://example.org/univ#> .
+@prefix univ: <http://example.org/univ#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Ontology header
+#################################################################
+
+<http://example.org/univ> a owl:Ontology ;
+    rdfs:comment "Ontologie simplifiée d'un système de scolarité universitaire."@fr .
+
+#################################################################
+# Classes
+#################################################################
+
+univ:University      a owl:Class .
+univ:Faculty         a owl:Class .
+univ:Department      a owl:Class .
+univ:Programme       a owl:Class .
+univ:LicenceProgramme    a owl:Class ; rdfs:subClassOf univ:Programme .
+univ:MasterProgramme     a owl:Class ; rdfs:subClassOf univ:Programme .
+univ:EngineeringProgramme a owl:Class ; rdfs:subClassOf univ:Programme .
+
+univ:Course          a owl:Class .
+univ:Semester        a owl:Class .
+univ:AcademicYear    a owl:Class .
+
+univ:Person          a owl:Class .
+univ:Student         a owl:Class ; rdfs:subClassOf univ:Person .
+univ:Teacher         a owl:Class ; rdfs:subClassOf univ:Person .
+
+univ:Enrollment      a owl:Class .
+univ:Evaluation      a owl:Class .
+
+#################################################################
+# Object properties
+#################################################################
+
+univ:hasFaculty a owl:ObjectProperty ;
+    rdfs:domain univ:University ;
+    rdfs:range  univ:Faculty .
+
+univ:hasDepartment a owl:ObjectProperty ;
+    rdfs:domain univ:Faculty ;
+    rdfs:range  univ:Department .
+
+univ:offersProgramme a owl:ObjectProperty ;
+    rdfs:domain univ:Department ;
+    rdfs:range  univ:Programme .
+
+univ:hasCourse a owl:ObjectProperty ;
+    rdfs:domain univ:Programme ;
+    rdfs:range  univ:Course .
+
+univ:hasSemester a owl:ObjectProperty ;
+    rdfs:domain univ:Programme ;
+    rdfs:range  univ:Semester .
+
+univ:hasAcademicYear a owl:ObjectProperty ;
+    rdfs:domain univ:Programme ;
+    rdfs:range  univ:AcademicYear .
+
+univ:teachesCourse a owl:ObjectProperty ;
+    rdfs:domain univ:Teacher ;
+    rdfs:range  univ:Course .
+
+univ:enrolledInProgramme a owl:ObjectProperty ;
+    rdfs:domain univ:Student ;
+    rdfs:range  univ:Programme .
+
+univ:followsCourse a owl:ObjectProperty ;
+    rdfs:domain univ:Student ;
+    rdfs:range  univ:Course .
+
+univ:hasCoordinator a owl:ObjectProperty ;
+    rdfs:domain univ:Programme ;
+    rdfs:range  univ:Teacher .
+
+univ:hasPrerequisite a owl:ObjectProperty ;
+    rdfs:domain univ:Course ;
+    rdfs:range  univ:Course .
+
+univ:belongsToDepartment a owl:ObjectProperty ;
+    rdfs:domain univ:Programme ;
+    rdfs:range  univ:Department .
+
+#################################################################
+# Data properties
+#################################################################
+
+univ:hasName a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+univ:hasCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+univ:ectsCredits a owl:DatatypeProperty ;
+    rdfs:domain univ:Course ;
+    rdfs:range xsd:integer .
+
+univ:yearOfStudy a owl:DatatypeProperty ;
+    rdfs:domain univ:Course ;
+    rdfs:range xsd:integer .
+
+univ:durationInYears a owl:DatatypeProperty ;
+    rdfs:domain univ:Programme ;
+    rdfs:range xsd:integer .
+
+univ:hasEmail a owl:DatatypeProperty ;
+    rdfs:domain univ:Person ;
+    rdfs:range xsd:string .
+
+univ:studentId a owl:DatatypeProperty ;
+    rdfs:domain univ:Student ;
+    rdfs:range xsd:string .
+
+univ:grade a owl:DatatypeProperty ;
+    rdfs:domain univ:Evaluation ;
+    rdfs:range xsd:float .
+
+#################################################################
+# Individuals : Université, Facultés, Départements
+#################################################################
+
+univ:UABT a univ:University ;
+    univ:hasName "Université Abderrahmane Mira"@fr .
+
+univ:FS a univ:Faculty ;
+    univ:hasName "Faculté des Sciences"@fr .
+
+univ:FSEI a univ:Faculty ;
+    univ:hasName "Faculté des Sciences Exactes et Informatique"@fr .
+
+univ:FLL a univ:Faculty ;
+    univ:hasName "Faculté des Lettres et Langues"@fr .
+
+univ:UABT univ:hasFaculty univ:FS , univ:FSEI , univ:FLL .
+
+# Départements
+univ:DeptInformatique a univ:Department ;
+    univ:hasName "Département Informatique"@fr .
+
+univ:DeptMathematiques a univ:Department ;
+    univ:hasName "Département Mathématiques"@fr .
+
+univ:DeptAnglais a univ:Department ;
+    univ:hasName "Département Anglais"@fr .
+
+univ:FSEI univ:hasDepartment univ:DeptInformatique , univ:DeptMathematiques .
+univ:FLL  univ:hasDepartment univ:DeptAnglais .
+
+#################################################################
+# Programmes
+#################################################################
+
+# Licence 3 ans
+univ:LicenceInformatique a univ:LicenceProgramme ;
+    univ:hasName "Licence Informatique"@fr ;
+    univ:durationInYears 3 ;
+    univ:belongsToDepartment univ:DeptInformatique .
+
+univ:LicenceMathematiques a univ:LicenceProgramme ;
+    univ:hasName "Licence Mathématiques"@fr ;
+    univ:durationInYears 3 ;
+    univ:belongsToDepartment univ:DeptMathematiques .
+
+univ:LicenceAnglais a univ:LicenceProgramme ;
+    univ:hasName "Licence Langue Anglaise"@fr ;
+    univ:durationInYears 3 ;
+    univ:belongsToDepartment univ:DeptAnglais .
+
+# Master 2 ans
+univ:MasterIA a univ:MasterProgramme ;
+    univ:hasName "Master Intelligence Artificielle"@fr ;
+    univ:durationInYears 2 ;
+    univ:belongsToDepartment univ:DeptInformatique .
+
+univ:MasterAnalyse a univ:MasterProgramme ;
+    univ:hasName "Master Analyse Mathématique"@fr ;
+    univ:durationInYears 2 ;
+    univ:belongsToDepartment univ:DeptMathematiques .
+
+# Ingénieur 5 ans
+univ:IngInfo a univ:EngineeringProgramme ;
+    univ:hasName "Cycle Ingénieur Informatique"@fr ;
+    univ:durationInYears 5 ;
+    univ:belongsToDepartment univ:DeptInformatique .
+
+#################################################################
+# Semestres et années académiques (exemples)
+#################################################################
+
+univ:AY_2024_2025 a univ:AcademicYear ;
+    univ:hasName "Année universitaire 2024-2025"@fr .
+
+univ:S1 a univ:Semester ; univ:hasName "Semestre 1"@fr .
+univ:S2 a univ:Semester ; univ:hasName "Semestre 2"@fr .
+
+univ:LicenceInformatique univ:hasAcademicYear univ:AY_2024_2025 ;
+    univ:hasSemester univ:S1, univ:S2 .
+
+#################################################################
+# Cours
+#################################################################
+
+univ:RDF_OWL a univ:Course ;
+    univ:hasName "RDF, RDFS et OWL"@fr ;
+    univ:hasCode "INF-L3-RDFOWL" ;
+    univ:ectsCredits 6 ;
+    univ:yearOfStudy 3 .
+
+univ:BasesDeDonnees a univ:Course ;
+    univ:hasName "Bases de Données"@fr ;
+    univ:hasCode "INF-L2-BD" ;
+    univ:ectsCredits 5 ;
+    univ:yearOfStudy 2 .
+
+univ:IA_Symbolique a univ:Course ;
+    univ:hasName "IA Symbolique"@fr ;
+    univ:hasCode "INF-M1-IASYM" ;
+    univ:ectsCredits 6 ;
+    univ:yearOfStudy 1 .
+
+univ:TheorieDesJeux a univ:Course ;
+    univ:hasName "Théorie des Jeux"@fr ;
+    univ:hasCode "INF-M1-GT" ;
+    univ:ectsCredits 4 ;
+    univ:yearOfStudy 1 .
+
+# Pré-requis
+univ:RDF_OWL univ:hasPrerequisite univ:BasesDeDonnees .
+
+# rattacher quelques cours aux programmes
+univ:LicenceInformatique univ:hasCourse univ:BasesDeDonnees , univ:RDF_OWL .
+univ:MasterIA univ:hasCourse univ:IA_Symbolique , univ:TheorieDesJeux .
+univ:IngInfo   univ:hasCourse univ:BasesDeDonnees , univ:RDF_OWL , univ:IA_Symbolique .
+
+#################################################################
+# Personnes
+#################################################################
+
+# Enseignants
+univ:Abderrahim a univ:Teacher ;
+    univ:hasName "Abderrahim" ;
+    univ:hasEmail "abderrahim@univ.example.org" .
+
+univ:ProfMath a univ:Teacher ;
+    univ:hasName "Mme Dupont" ;
+    univ:hasEmail "dupont.math@univ.example.org" .
+
+univ:ProfAnglais a univ:Teacher ;
+    univ:hasName "Mr Smith" ;
+    univ:hasEmail "smith.english@univ.example.org" .
+
+# Coordination de programmes
+univ:MasterIA univ:hasCoordinator univ:Abderrahim .
+univ:LicenceInformatique univ:hasCoordinator univ:Abderrahim .
+univ:LicenceMathematiques univ:hasCoordinator univ:ProfMath .
+
+# Enseignants et leurs cours
+univ:Abderrahim univ:teachesCourse univ:RDF_OWL , univ:IA_Symbolique , univ:TheorieDesJeux .
+univ:ProfMath   univ:teachesCourse univ:BasesDeDonnees .
+univ:ProfAnglais univ:teachesCourse univ:RDF_OWL .
+
+#################################################################
+# Étudiants
+#################################################################
+
+univ:Etudiant1 a univ:Student ;
+    univ:hasName "Sara" ;
+    univ:studentId "INF-L3-001" ;
+    univ:hasEmail "sara@etu.univ.example.org" ;
+    univ:enrolledInProgramme univ:LicenceInformatique ;
+    univ:followsCourse univ:BasesDeDonnees , univ:RDF_OWL .
+
+univ:Etudiant2 a univ:Student ;
+    univ:hasName "Yacine" ;
+    univ:studentId "INF-M1-001" ;
+    univ:hasEmail "yacine@etu.univ.example.org" ;
+    univ:enrolledInProgramme univ:MasterIA ;
+    univ:followsCourse univ:IA_Symbolique , univ:TheorieDesJeux .
+
+univ:Etudiant3 a univ:Student ;
+    univ:hasName "Amina" ;
+    univ:studentId "ING-001" ;
+    univ:hasEmail "amina@etu.univ.example.org" ;
+    univ:enrolledInProgramme univ:IngInfo ;
+    univ:followsCourse univ:RDF_OWL , univ:IA_Symbolique .
+
+#################################################################
+# Evaluations (notes)
+#################################################################
+
+univ:Eval_Sara_RDF a univ:Evaluation ;
+    univ:grade 15.5 ;
+    univ:followsCourse univ:RDF_OWL ;
+    univ:enrolledInProgramme univ:LicenceInformatique ;
+    univ:hasName "Note Sara RDF/OWL"@fr .
+
+univ:Eval_Yacine_IA a univ:Evaluation ;
+    univ:grade 17.0 ;
+    univ:followsCourse univ:IA_Symbolique ;
+    univ:enrolledInProgramme univ:MasterIA ;
+    univ:hasName "Note Yacine IA Symbolique"@fr .

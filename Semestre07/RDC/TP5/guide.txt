@@ -1,0 +1,17 @@
+Pour exécuter des requêtes SPARQL, vous avez deux possibilités :
+
+Option 1 : Utiliser Twinkle 2.0 (application locale) :
+
+1. Télécharger l'archive de Twinkle 2.0 depuis Microsoft Teams.
+2. Décompresser l'archive téléchargée.
+3. Vérifier que Java est installé sur votre machine. Si ce n'est pas le cas, installer Java avec la commande suivante :
+    "sudo apt install default-jre"
+4. Ouvrir un terminal dans le dossier contenant twinkle.jar.
+5. Lancer l'application avec la commande :
+    "java -jar twinkle.jar"
+    
+Option 2 : Utiliser SPARQL Playground (en ligne) :
+
+Vous pouvez également utiliser directement l'outil en ligne SPARQL Playground, sans avoir besoin d'installer Java ni de télécharger une application.
+
+Lien : https://atomgraph.github.io/SPARQL-Playground/

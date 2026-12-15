@@ -1,0 +1,110 @@
+Q1. Faculties of UABT
+SELECT ?faculte ?nom
+WHERE {
+  univ:UABT univ:hasFaculty ?faculte .
+  ?faculte univ:hasName ?nom .
+}
+Expected: FS, FSEI, FLL.
+Q2. Departments of FSEI
+SELECT ?dept ?nom
+WHERE {
+  univ:FSEI univ:hasDepartment ?dept .
+  ?dept univ:hasName ?nom .
+}
+Expected: Département Informatique, Département Mathématiques.
+Q3. Programmes of the Informatique department, with type
+SELECT ?prog ?nom ?duree ?type
+WHERE {
+  ?prog univ:belongsToDepartment univ:DeptInformatique ;
+        univ:hasName ?nom ;
+        univ:durationInYears ?duree ;
+        a ?type .
+  ?type rdfs:subClassOf univ:Programme .
+}
+Expected: Licence Informatique (3, LicenceProgramme), Master IA (2, MasterProgramme), Cycle Ingénieur (5, EngineeringProgramme). The last line is required because there is no reasoning: ?prog a univ:Programme alone returns nothing.
+Q4. All Masters and their department
+SELECT ?nomMaster ?nomDept
+WHERE {
+  ?m a univ:MasterProgramme ;
+     univ:hasName ?nomMaster ;
+     univ:belongsToDepartment ?d .
+  ?d univ:hasName ?nomDept .
+}
+Expected: Master IA / Département Informatique, Master Analyse / Département Mathématiques.
+Q5. 3rd-year courses of Licence Informatique
+SELECT ?nom ?code ?ects
+WHERE {
+  univ:LicenceInformatique univ:hasCourse ?c .
+  ?c univ:yearOfStudy 3 ;
+     univ:hasName ?nom ;
+     univ:hasCode ?code ;
+     univ:ectsCredits ?ects .
+}
+Expected: RDF, RDFS et OWL / INF-L3-RDFOWL / 6.
+Q6. Prerequisites of RDF_OWL
+SELECT ?nomPrereq
+WHERE {
+  univ:RDF_OWL univ:hasPrerequisite ?p .
+  ?p univ:hasName ?nomPrereq .
+}
+Expected: Bases de Données.
+Q7. Students of Master IA and their courses
+SELECT ?nomEtu ?id ?nomCours
+WHERE {
+  ?etu a univ:Student ;
+       univ:enrolledInProgramme univ:MasterIA ;
+       univ:hasName ?nomEtu ;
+       univ:studentId ?id ;
+       univ:followsCourse ?c .
+  ?c univ:hasName ?nomCours .
+}
+Expected: Yacine / INF-M1-001 / IA Symbolique, and Yacine / INF-M1-001 / Théorie des Jeux.
+Q8. Coordinator and email of each programme
+SELECT ?nomProg ?nomCoord ?email
+WHERE {
+  ?p a ?t .
+  ?t rdfs:subClassOf univ:Programme .
+  ?p univ:hasName ?nomProg ;
+     univ:hasCoordinator ?coord .
+  ?coord univ:hasName ?nomCoord ;
+         univ:hasEmail ?email .
+}
+Expected: 3 rows: Licence Informatique and Master IA (Abderrahim), Licence Mathématiques (Mme Dupont). Programmes without a coordinator do not appear. To list them too, wrap the hasCoordinator part in OPTIONAL { ... }.
+4. Part 2: advanced queries
+Q9. Programmes where Abderrahim teaches, with distinct courses
+SELECT ?nomProg (GROUP_CONCAT(DISTINCT ?nomCours; separator=", ") AS ?cours)
+WHERE {
+  univ:Abderrahim univ:teachesCourse ?c .
+  ?prog univ:hasCourse ?c ;
+        univ:hasName ?nomProg .
+  ?c univ:hasName ?nomCours .
+}
+GROUP BY ?prog ?nomProg
+Expected: Licence Informatique (RDF, RDFS et OWL), Cycle Ingénieur (RDF, RDFS et OWL, IA Symbolique), Master IA (IA Symbolique, Théorie des Jeux).
+Fallback if your tool rejects GROUP_CONCAT: use SELECT DISTINCT ?nomProg ?nomCours with the same WHERE block and no GROUP BY.
+Q10. Students following a course and its prerequisite
+SELECT ?nomEtu ?nomCours ?nomPrereq
+WHERE {
+  ?etu a univ:Student ;
+       univ:hasName ?nomEtu ;
+       univ:followsCourse ?cours , ?prereq .
+  ?cours univ:hasPrerequisite ?prereq ;
+         univ:hasName ?nomCours .
+  ?prereq univ:hasName ?nomPrereq .
+}
+Expected: Sara / RDF, RDFS et OWL / Bases de Données.
+5. Bonus questions
+Average grade per student
+SELECT ?nomEtu (AVG(?note) AS ?moyenne)
+WHERE {
+  ?etu a univ:Student ;
+       univ:hasName ?nomEtu ;
+       univ:followsCourse ?c ;
+       univ:enrolledInProgramme ?p .
+  ?eval a univ:Evaluation ;
+        univ:grade ?note ;
+        univ:followsCourse ?c ;
+        univ:enrolledInProgramme ?p .
+}
+GROUP BY ?etu ?nomEtu
+=======================
